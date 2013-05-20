@@ -3,7 +3,7 @@ OpenCPN, implementation of RADAR related NMEA
 
 Author: Pavel Kalian
 
-Version: 1.0 - 2013-05-16
+Version: 1.1 - 2013-05-19
 
 The following is a compilation of the information contained in IEC 61162-1 , NMEA documentation put together by Klaus Betke, May 2000, Revised August 2001 and user supplied information.
 
