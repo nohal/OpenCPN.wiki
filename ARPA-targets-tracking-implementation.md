@@ -83,7 +83,7 @@ IMO Resolution A.820:1995 and MSC 64(67) Annex 4: Data associated with a tracked
                                         11     13            16
        1  2   3   4 5   6   7 8   9   10|    12| 14        15|
        |  |   |   | |   |   | |   |   | |    | | |         | |
-$--TTM,xx,x.x,x.x,a,x.x,x.x,a,x.x,x.x,a,c--c,a,a,hhmmss.ss,a*hh<CR><LF> 
+$--TTM,xx,x.x,x.x,a,x.x,x.x,a,x.x,x.x,a,c--c,a,a,hhmmss.ss,a*hh<CR><LF>
 1) Target number, 00 to 99 
 2) Target distance from own ship 
 3) Bearing from own ship,
@@ -188,7 +188,7 @@ Device produces TTM, OSD and RSD sentences. The sentences come in bursts – an 
 Newly acquired target produces:
 Lost target produces:
 
-**Observed with:** BridgeMaster E Radar
+**Observed with:** BridgeMaster E Radar, Raymarine E80 (target acquisition/deactivation is not 100% clear)
 
 **Needing special attention**
 
@@ -219,3 +219,58 @@ $RATTM,03,,,,,,,,,,,,*71
 ### TODO
 * We now use just reference heading from the OSD sentence
 * We ignore RSD and TLB completely
+
+
+### Raymarine E80 info
+Recently somebody mentioned that you needed more information about nmea radar sentences. I extracted this from my Raymarine E80 which I hope you find useful. It might be a great enhancement to overlay radar data on the chart.
+
+The first sequence is the Radar System Data which covers:
+- Radar Range Setting
+- Radar Cursor Position (relative to centre/ship)
+- EBL/VRM 1
+- EBL/VRM 2
+
+The "N" is nautical miles scale (I believe others are K and S but the E80 doesnt do them)
+
+
+$RARSD,,,,,,,,,0.000,000.2,0.125,N,N*50
+
+Cursor at vessel pos
+Range 1/8 mile
+
+$RARSD,,,,,,,,,0.145,244.5,0.125,N,N*55
+
+Cursor moved now 0.145 NM relative bearing 244.5 degrees
+
+
+$RARSD,0.883,099.3,0.200,047.6,,,,,0.145,245.2,0.1 25,N,N*54
+
+EBL1 = 47.6 Stbd
+VRM1 = 0.2000 NM
+
+$RARSD,0.150,233.5,0.177,086.4,,,,,0.150,233.5,0.1 25,N,N*59
+
+Origin of EBL1, VRM1 moved 0.15 nm bearing 233.5 from ship
+EBL1 is 86.4 degrees (relative) and VRM is 0.177 NM
+
+
+$RARSD,0.251,243.9,0.177,087.5,0.376,131.3,0.167,0 11.5,0.376,131.3,0.25 ,N,N*5,N,N*5
+
+VRM2 offset 0.376 nm 131.3 degrees relative
+VRM2 range 0.167 nm
+EBL2 10.6 degrees stb
+
+VRM1 offset 0.251 nm 243.9 relative
+
+$RATTM,01,0.438,018.6,T,0.00,180.0,T,0.438,0.0,N,T GT 01,Q,,180540.43,M*50
+
+Target 01, range 0.438 nm direct 018.6 TRUE
+
+$RATTM,01,0.438,018.9,T,0.99,103.5,T,0.438,0.0,N,T GT 01,T,,180600.47,M*57
+
+Spd target 0.99 kts
+Heading target 103.5T
+
+Distance to CPA 0.438
+
+I hope this helps, let me know if you need any more. 
