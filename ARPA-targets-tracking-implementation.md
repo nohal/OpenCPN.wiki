@@ -188,7 +188,7 @@ Device produces TTM, OSD and RSD sentences. The sentences come in bursts – an 
 Newly acquired target produces:
 Lost target produces:
 
-**Observed with:** BridgeMaster E Radar, Raymarine E80 (target acquisition/deactivation is not 100% clear)
+**Observed with:** BridgeMaster E Radar (Uses the older, shorter, TTM format), Raymarine E80 (Uses the newer TTM format, does not provide OSD, target acquisition/deactivation is not 100% clear)
 
 **Needing special attention**
 
