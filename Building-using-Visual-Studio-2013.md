@@ -1,0 +1,34 @@
+## Building OpenCPN using Visual Studio 2013
+
+## Prerequisities
+
+* Get Visual Studio 2013 Community Edition (with Update 4) from [https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx)
+  * Install VisualStudio - you can disable all the optional features offered to save some space
+* Get Git ([http://msysgit.github.io](http://msysgit.github.io))
+  * Install and let it register in PATH
+* Get Cmake ([http://www.cmake.org](http://www.cmake.org))
+  * Install and let it register in PATH
+* Get Poedit ([http://www.poedit.net](http://www.poedit.net))
+  * Install
+  * Add `C:\Program Files\Poedit\GettextTools\bin` to PATH
+* Get NSIS 3.0b1 ([http://nsis.sourceforge.net/](http://nsis.sourceforge.net/))
+  * Install
+
+## Compiling wxWidgets
+
+Basically follow the instructions from [http://opencpn.org/ocpn/compiling_source_windows](http://opencpn.org/ocpn/compiling_source_windows)
+* Apply the modifications described in the build instructions
+* Open `wx_dll.dsw` in VS2013 and do the conversion
+
+Now we will diverge a bit:
+* Select all project from the **Project Explorer**, right-click, select **Properties**, Select **All Configurations** from the **Configuration:** dropdown on top and in **Configuration Properties** -> **Genereal** set the **Platform Toolset** to `Visual Studio 2013 - Windows XP (v120_xp)`
+
+* In the properties of project **core**, add `GDIPlus.lib` into **Configuration Properties** -> **Linker** -> **Input** -> **Additional Dependencies** for both `DLL Unicode Debug` and `DLL Unicode Release` configurations 
+
+Build `DLL Unicode Debug` and `DLL Unicode Release` targets
+
+## Building OpenCPN
+Follow the standard build instructions with the only difference, use the following command to configure the solution
+```
+cmake -T v120_xp ..
+```
