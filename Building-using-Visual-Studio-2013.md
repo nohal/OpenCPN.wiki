@@ -16,6 +16,21 @@
 
 ## Compiling wxWidgets
 
+### From command line
+Run the **Developer Command Prompt for VS2013**
+```
+set INCLUDE=%ProgramFiles(x86)%\Microsoft SDKs\Windows\7.1A\Include;%INCLUDE%
+set PATH=%ProgramFiles(x86)%\Microsoft SDKs\Windows\7.1A\Bin;%PATH%
+set LIB=%ProgramFiles(x86)%\Microsoft SDKs\Windows\7.1A\Lib;%LIB%
+set CL=/D_USING_V120_SDK71_
+
+set LINK=/SUBSYSTEM:WINDOWS,5.01
+
+cd <WX_DIR>\build\msw
+nmake -f makefile.vc BUILD=release SHARED=1 
+```
+
+### Using VisualStudio
 Basically follow the instructions from [http://opencpn.org/ocpn/compiling_source_windows](http://opencpn.org/ocpn/compiling_source_windows)
 * Apply the modifications described in the build instructions
 * Open `wx_dll.dsw` in VS2013 and do the conversion
