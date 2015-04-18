@@ -2,8 +2,8 @@
 
 ## Prerequisities
 
-* Get Visual Studio 2013 Community Edition (with Update 4) from [https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx)
-  * Install VisualStudio - you can disable all the optional features offered to save some space
+* Get **Visual Studio 2013 Community Edition** or **Visual Studio 2013 Express for Windows Desktop** (with Update 4) from [https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx)
+  * Install Visual Studio - you can disable all the optional features offered to save some space
 * Get Git ([http://msysgit.github.io](http://msysgit.github.io))
   * Install and let it register in PATH
 * Get Cmake ([http://www.cmake.org](http://www.cmake.org))
@@ -30,7 +30,7 @@ cd <WX_DIR>\build\msw
 nmake -f makefile.vc BUILD=release SHARED=1 
 ```
 
-### Using VisualStudio
+### Using Visual Studio IDE
 Basically follow the instructions from [http://opencpn.org/ocpn/compiling_source_windows](http://opencpn.org/ocpn/compiling_source_windows)
 * Apply the modifications described in the build instructions
 * Open `wx_dll.dsw` in VS2013 and do the conversion
