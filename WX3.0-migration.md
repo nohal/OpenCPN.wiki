@@ -79,3 +79,4 @@ To build OpenCPN from the command line, stay in your build directory and issue o
 * Rebuild ocpn_gltest1.exe with wx3, otherwise we would have to bundle also the wx2.8 DLLs (core, custom and gl)
 * Rebuild CrashRpt to get rid of the MSVCP10.DLL/MSVCR10.DLL dependencies
 * Migrate to NSIS3?
+* Merge the rest of the relevant build instructions
