@@ -1,3 +1,5 @@
+# These notes are obsolete
+
 ## Building OpenCPN using Visual Studio 2013
 
 ## Prerequisities
@@ -11,7 +13,7 @@
 * Get Poedit ([http://www.poedit.net](http://www.poedit.net))
   * Install
   * Add `C:\Program Files\Poedit\GettextTools\bin` to PATH
-* Get NSIS 3.0b1 ([http://nsis.sourceforge.net/](http://nsis.sourceforge.net/))
+* Get NSIS Unicode 2.46.5 ([http://www.scratchpaper.com/](http://www.scratchpaper.com/))
   * Install
 
 ## Compiling wxWidgets
@@ -30,10 +32,10 @@ cd <WX_DIR>\build\msw
 nmake -f makefile.vc BUILD=release SHARED=1 
 ```
 
-### Using Visual Studio IDE
+### From Visual Studio IDE
 Basically follow the instructions from [http://opencpn.org/ocpn/compiling_source_windows](http://opencpn.org/ocpn/compiling_source_windows)
 * Apply the modifications described in the build instructions
-* Open `wx_dll.dsw` in VS2013 and do the conversion
+* Open `wx_.dsw` in VS2013 and do the conversion
 
 Now we will diverge a bit:
 * Select all project from the **Project Explorer**, right-click, select **Properties**, Select **All Configurations** from the **Configuration:** dropdown on top and in **Configuration Properties** -> **Genereal** set the **Platform Toolset** to `Visual Studio 2013 - Windows XP (v120_xp)`
