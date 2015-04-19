@@ -10,18 +10,18 @@ Before you begin, update your Windows. If still using XP, Service Pack 3 is need
 * Get Git ([http://msysgit.github.io](http://msysgit.github.io))
   * Install and let it register in the `PATH` environment variable
   * The defaults for all the installation settings are fine except the following:
-    * On the "Adjusting your PATH environment", select "Run Git from the Windows Command Prompt".
-    * On the "Choosing CR/LF behavior" select "Checkout as-is, Commit Unix LF".
+    * On the **Adjusting your PATH environment**, select **Run Git from the Windows Command Prompt**.
+    * On the **Choosing CR/LF behavior** select **Checkout as-is, Commit Unix LF**.
       * This is really important, the codebase uses Unix LF line endings and commiting CR/LF makes the commits huge and hides their real content.
-    * If your git is already installed, please edit the .git/config in your local working copy and set autocrlf = input in the [core] section on top.
+    * If your git is already installed, please edit the `.git/config` in your local working copy of the OpenCPN source tree and set `autocrlf = input` in the `[core]` section on top.
 
 * Get Cmake ([http://www.cmake.org](http://www.cmake.org))
-  * Install and let it register in PATH
+  * Install and let it register in `PATH`
 * Get Poedit ([http://www.poedit.net](http://www.poedit.net))
   * Install
   * On 32bit Windows, add `C:\Program Files\Poedit\GettextTools\bin` to `PATH` environment variable. On a 64bit system, the path will be `C:\Program Files (x86)\Poedit\GettextTools\bin`
     * On Windows XP, right-click My Computer, select Properties...
-    * On Windows 7, open Computer, click System Properties, and in the left column click Advanced System Settings.
+    * On Windows 7 and later, open Computer, click System Properties, and in the left column click Advanced System Settings.
     * On the Advanced tab, click on Environment Variables button and add the path in which `msgfmt.exe` resides to the `PATH` system variable.
 * Get NSIS Unicode 2.46.5 ([http://www.scratchpaper.com/](http://www.scratchpaper.com/))
   * Install
@@ -29,12 +29,12 @@ Before you begin, update your Windows. If still using XP, Service Pack 3 is need
 ## Getting and compiling wxWidgets
 
 * Get the latest 3.0 release from http://wxwidgets.org/downloads/ (at the time of this writing 3.0.2)
-* Uncompress to your drive (we will assume to ```C:\wxWidgets-3.0.2```)
+* Uncompress to your drive (we will assume to `C:\wxWidgets-3.0.2`)
 
 ### Compiling from the command line (recommended)
 
 * Run the **Developer Command Prompt for VS2013**
-* Go to your wxWidgets build tree ```cd C:\wxWidgets-3.0.2\build\msw``` and build both release and debug configurations, compatible with Windows XP
+* Go to your wxWidgets build tree `cd C:\wxWidgets-3.0.2\build\msw` and build both release and debug configurations, compatible with Windows XP
 ```
 nmake -f makefile.vc BUILD=release SHARED=1 CFLAGS=/D_USING_V120_SDK71_ CXXFLAGS=/D_USING_V120_SDK71_
 nmake -f makefile.vc BUILD=debug SHARED=1 CFLAGS=/D_USING_V120_SDK71_ CXXFLAGS=/D_USING_V120_SDK71_
@@ -68,6 +68,17 @@ Open the solution file generated earlier by cmake in your build directory (```C:
 To build OpenCPN from the command line, stay in your build directory and issue one of the following commands depending on whether you want to perform Debug or Release build.
 * Debug build: ```cmake --build . --config debug --target package```
 * Release build: ```cmake --build . --config release --target package```
+
+### Running/Debugging from the build directory without installing
+* If you want to debug and you didn't add the WX DLL path to the `PATH` environment variable earlier, copy the needed WX DLLs to the build directory (Debug or Release, depending on which version you build). The DLLs can be found in `C:\${WXDIR}\lib\vc_dll` and you will need:
+  * **Debug:** wxbase28ud_net_vc_custom.dll, wxbase28ud_vc_custom.dll, wxbase28ud_xml_vc_custom.dll, wxmsw28ud_adv_vc_custom.dll, wxmsw28ud_core_vc_custom.dll
+  * **Release:** wxbase28u_net_vc_custom.dll, wxbase28u_vc_custom.dll, wxbase28u_xml_vc_custom.dll, wxmsw28u_adv_vc_custom.dll, wxmsw28u_core_vc_custom.dll
+* Create a folder named `uidata`
+  * in the case of a Debug build in your `build` directory
+  * in the case of a Release build in the `build/Release` directory
+* Copy the following files from `src/bitmaps` into it: **styles.xml, toolicons_traditional.png, toolicons_journeyman.png, toolicons_journeyman_flat.png**
+* Copy the following folders from the `data` subfolder of the source tree to your `build/Debug` folder (Debug build) or to the `build/Release` directory (Release build): **gshhs, s57data, tcdata**
+* For a Release build you also need to copy the following from `builwin/crashrpt` to `build/Release`: **CrashRpt1401.dll, CrashSender1401.exe, crashrpt_lang.ini, dbghelp.dll**
 
 ## TODO
 
