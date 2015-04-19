@@ -1,27 +1,54 @@
-# Getting and compiling wxWidgets (Windows)
+# Compiling - Windows
+
+The officially supported Windows build platform for OpenCPN 4.1 beta and later is Microsoft Visual Studio 2013 Express for Windows Desktop. It is still possible to perform the build with older versions of Visual Studio, but if you want to create installation packages, expect versioning problems.
+Before you begin, update your Windows. If still using XP, Service Pack 3 is needed.
+
+## Prerequisities
+
+* Get **Visual Studio 2013 Community Edition** or **Visual Studio 2013 Express for Windows Desktop** (with Update 4) from [https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx)
+  * Install Visual Studio - you can disable all the optional features offered to save some space
+* Get Git ([http://msysgit.github.io](http://msysgit.github.io))
+  * Install and let it register in the `PATH` environment variable
+  * The defaults for all the installation settings are fine except the following:
+    * On the "Adjusting your PATH environment", select "Run Git from the Windows Command Prompt".
+    * On the "Choosing CR/LF behavior" select "Checkout as-is, Commit Unix LF".
+      * This is really important, the codebase uses Unix LF line endings and commiting CR/LF makes the commits huge and hides their real content.
+    * If your git is already installed, please edit the .git/config in your local working copy and set autocrlf = input in the [core] section on top.
+
+* Get Cmake ([http://www.cmake.org](http://www.cmake.org))
+  * Install and let it register in PATH
+* Get Poedit ([http://www.poedit.net](http://www.poedit.net))
+  * Install
+  * On 32bit Windows, add `C:\Program Files\Poedit\GettextTools\bin` to `PATH` environment variable. On a 64bit system, the path will be `C:\Program Files (x86)\Poedit\GettextTools\bin`
+    * On Windows XP, right-click My Computer, select Properties...
+    * On Windows 7, open Computer, click System Properties, and in the left column click Advanced System Settings.
+    * On the Advanced tab, click on Environment Variables button and add the path in which `msgfmt.exe` resides to the `PATH` system variable.
+* Get NSIS Unicode 2.46.5 ([http://www.scratchpaper.com/](http://www.scratchpaper.com/))
+  * Install
+
+## Getting and compiling wxWidgets
+
 * Get the latest 3.0 release from http://wxwidgets.org/downloads/ (at the time of this writing 3.0.2)
 * Uncompress to your drive (we will assume to ```C:\wxWidgets-3.0.2```)
+
+### Compiling from the command line (recommended)
+
 * Run the **Developer Command Prompt for VS2013**
-* Set the environment to produce binaries compatible with Windows XP
+* Go to your wxWidgets build tree ```cd C:\wxWidgets-3.0.2\build\msw``` and build both release and debug configurations, compatible with Windows XP
 ```
-set INCLUDE=%ProgramFiles(x86)%\Microsoft SDKs\Windows\7.1A\Include;%INCLUDE%
-set PATH=%ProgramFiles(x86)%\Microsoft SDKs\Windows\7.1A\Bin;%PATH%
-set LIB=%ProgramFiles(x86)%\Microsoft SDKs\Windows\7.1A\Lib;%LIB%
-set CL=/D_USING_V120_SDK71_
-set LINK=/SUBSYSTEM:WINDOWS,5.01
+nmake -f makefile.vc BUILD=release SHARED=1 CFLAGS=/D_USING_V120_SDK71_ CXXFLAGS=/D_USING_V120_SDK71_
+nmake -f makefile.vc BUILD=debug SHARED=1 CFLAGS=/D_USING_V120_SDK71_ CXXFLAGS=/D_USING_V120_SDK71_
 ```
-* Go to your wxWidgets build tree ```cd C:\wxWidgets-3.0.2\build\msw``` and build both release and debug configurations
-```
-nmake -f makefile.vc BUILD=release SHARED=1 
-nmake -f makefile.vc BUILD=debug SHARED=1 
-```
-## From Visual Studio IDE
+### Compiling from Visual Studio IDE
+
 **This option is more work and not needed for 99% of people.**
 We really mean the previous sentence, do not use this method if you are not familiar with the working of VisualStudio and C++ development - the problems you might face are absolutely not needed if you just want to get a trace of an OpenCPN crash...
 You have been warned, but if it was not enough, read on.
-* The rest in Building-using-Visual-Studio-2013
+* Open wx_vc12.sln
+* Select all project from the **Project Explorer**, right-click, select **Properties**, Select **All Configurations** from the **Configuration:** dropdown on top and in **Configuration Properties** -> **Genereal** set the **Platform Toolset** to `Visual Studio 2013 - Windows XP (v120_xp)`
+* ???In the properties of project **core**, add `GDIPlus.lib` into **Configuration Properties** -> **Linker** -> **Input** -> **Additional Dependencies** for both `DLL Unicode Debug` and `DLL Unicode Release` configurations 
 
-# Building OpenCPN
+## Building OpenCPN
 * Go to your work directory and get the source by cloning the Git repository (We suggest you read at least the very basics at http://git-scm.com/documentation - really)
 ```
 git clone https://github.com/OpenCPN/OpenCPN.git
@@ -37,12 +64,12 @@ cmake -T v120_xp ..
 ## Building from Visual Studio IDE
 Open the solution file generated earlier by cmake in your build directory (```C:\work\OpenCPN\build\OpenCPN.sln```), in the Solution Explorer right-click on the **opencpn** project and select **Set as Startup Project** from the context menu. Then you can build, run and debug OpenCPN as any other piece of software.
 
-## Building from command line
+### Building from command line
 To build OpenCPN from the command line, stay in your build directory and issue one of the following commands depending on whether you want to perform Debug or Release build.
 * Debug build: ```cmake --build . --config debug --target package```
 * Release build: ```cmake --build . --config release --target package```
 
-# TODO
+## TODO
 
 * **DONE:** Include the wx3 DLLs in the Windows setup package
 * **DONE:** Redesign the packaging to include the VC DLLs directly
@@ -50,4 +77,5 @@ To build OpenCPN from the command line, stay in your build directory and issue o
 * Bump the plugin API?
 * Detect plugins using wx2.8 and defer their loading
 * Rebuild ocpn_gltest1.exe with wx3, otherwise we would have to bundle also the wx2.8 DLLs (core, custom and gl)
+* Rebuild CrashRpt to get rid of the MSVCP10.DLL/MSVCR10.DLL dependencies
 * Migrate to NSIS3?
