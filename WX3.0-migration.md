@@ -80,3 +80,4 @@ To build OpenCPN from the command line, stay in your build directory and issue o
 * Rebuild CrashRpt to get rid of the MSVCP10.DLL/MSVCR10.DLL dependencies
 * Migrate to NSIS3?
 * Merge the rest of the relevant build instructions
+* Do we need PDBs for the wxWidgets DLLs?
