@@ -45,8 +45,8 @@ nmake -f makefile.vc BUILD=debug SHARED=1 CFLAGS=/D_USING_V120_SDK71_ CXXFLAGS=/
 We really mean the previous sentence, do not use this method if you are not familiar with the working of VisualStudio and C++ development - the problems you might face are absolutely not needed if you just want to get a trace of an OpenCPN crash...
 You have been warned, but if it was not enough, read on.
 * Open wx_vc12.sln
-* Select all project from the **Project Explorer**, right-click, select **Properties**, Select **All Configurations** from the **Configuration:** dropdown on top and in **Configuration Properties** -> **Genereal** set the **Platform Toolset** to `Visual Studio 2013 - Windows XP (v120_xp)`
-* ???In the properties of project **core**, add `GDIPlus.lib` into **Configuration Properties** -> **Linker** -> **Input** -> **Additional Dependencies** for both `DLL Unicode Debug` and `DLL Unicode Release` configurations 
+* Select all project from the **Project Explorer**, right-click, select **Properties**, Select **All Configurations** from the **Configuration:** dropdown on top and in **Configuration Properties** -> **Generel** set the **Platform Toolset** to `Visual Studio 2013 - Windows XP (v120_xp)`
+* ~~In the properties of project **core**, add `GDIPlus.lib` into **Configuration Properties** -> **Linker** -> **Input** -> **Additional Dependencies** for both `DLL Unicode Debug` and `DLL Unicode Release` configurations~~
 
 ## Building OpenCPN
 * Go to your work directory and get the source by cloning the Git repository (We suggest you read at least the very basics at http://git-scm.com/documentation - really)
