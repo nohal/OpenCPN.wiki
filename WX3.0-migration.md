@@ -78,7 +78,7 @@ To build OpenCPN from the command line, stay in your build directory and issue o
   * in the case of a Release build in the `build/Release` directory
 * Copy the following files from `src/bitmaps` into it: **styles.xml, toolicons_traditional.png, toolicons_journeyman.png, toolicons_journeyman_flat.png**
 * Copy the following folders from the `data` subfolder of the source tree to your `build/Debug` folder (Debug build) or to the `build/Release` directory (Release build): **gshhs, s57data, tcdata**
-* For a Release build you also need to copy the following from `builwin/crashrpt` to `build/Release`: **CrashRpt1401.dll, CrashSender1401.exe, crashrpt_lang.ini, dbghelp.dll**
+* For a Release build you also need to copy the following from `builwin/crashrpt` to `build/Release`: **CrashRpt1402.dll, CrashSender1402.exe, crashrpt_lang.ini, dbghelp.dll**
 
 ## TODO
 
@@ -88,7 +88,7 @@ To build OpenCPN from the command line, stay in your build directory and issue o
 * Bump the plugin API?
 * Detect plugins using wx2.8 and defer their loading
 * Rebuild ocpn_gltest1.exe with wx3, otherwise we would have to bundle also the wx2.8 DLLs (core, custom and gl)
-* Rebuild CrashRpt to get rid of the MSVCP10.DLL/MSVCR10.DLL dependencies
+* **DONE:** Rebuild CrashRpt to get rid of the MSVCP10.DLL/MSVCR10.DLL dependencies
 * Migrate to NSIS3?
 * Merge the rest of the relevant build instructions
 * Do we need PDBs for the wxWidgets DLLs?
