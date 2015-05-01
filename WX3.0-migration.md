@@ -1,3 +1,6 @@
+# Already merged into the official wiki at opencpn.org, won't be updated anymore
+
+
 # Compiling - Windows
 
 The officially supported Windows build platform for OpenCPN 4.1 beta and later is Microsoft Visual Studio 2013 Express for Windows Desktop.
