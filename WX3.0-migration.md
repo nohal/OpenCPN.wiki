@@ -1,11 +1,11 @@
 # Compiling - Windows
 
-The officially supported Windows build platform for OpenCPN 4.1 beta and later is Microsoft Visual Studio 2013 Express for Windows Desktop. It is still possible to perform the build with older versions of Visual Studio, but if you want to create installation packages, expect versioning problems.
-Before you begin, update your Windows. If still using XP, Service Pack 3 is needed.
+The officially supported Windows build platform for OpenCPN 4.1 beta and later is Microsoft Visual Studio 2013 Express for Windows Desktop.
+It is still possible to perform the build with older versions of Visual Studio, particularly if you are still running Windows XP, you can not install a Visual Studio version newer than 2010.
 
 ## Prerequisities
 
-* Get **Visual Studio 2013 Community Edition** or **Visual Studio 2013 Express for Windows Desktop** (with Update 4) from [https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx)
+* Get **Visual Studio 2013 Express for Windows Desktop** or **Visual Studio 2013 Community Edition** (with Update 4) from [https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx)
   * Install Visual Studio - you can disable all the optional features offered to save some space
 * Get Git ([http://msysgit.github.io](http://msysgit.github.io))
   * Install and let it register in the `PATH` environment variable
