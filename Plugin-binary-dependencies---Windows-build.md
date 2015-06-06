@@ -1,6 +1,8 @@
-Let's assume we want to build everything under c:\work
+Let's assume we want to build everything under ```c:\work```
 
+```
 cd c:\work
+```
 
 # ZLIB
 Get zlib from http://www.gzip.org/zlib/ and extract to c:\work\zlib-src
@@ -43,3 +45,13 @@ Edit ```MakefileBuild.vc```, add ```/D_USING_V120_SDK71_``` to ```CC_NODEBUG```
 nmake /f Makefile.vc mode=dll VC=12 WITH_SSL=dll WITH_ZLIB=dll
 ```
 The build products are now in ```builds```, the dependencies of course under c:\work\deps
+
+# Portaudio
+Get Portaudio from http://www.portaudio.com/download.html and extract to c:\work\portaudio
+```
+cd portaudio
+mkdir make
+cd make
+cmake -T v120_xp ..
+cmake --build . --config release
+```
