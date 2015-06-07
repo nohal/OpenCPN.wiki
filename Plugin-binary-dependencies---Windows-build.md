@@ -34,6 +34,7 @@ ms\do_ms
 nmake -f ms\ntdll.mak
 nmake -f ms\ntdll.mak install
 ```
+Set the environment variable ```OPENSSL_ROOT_DIR``` to ```C:\work\deps```
 
 # cURL
 Get cUrl from http://curl.haxx.se/download.html and extract to c:\work\curl-src
@@ -41,10 +42,9 @@ Get cUrl from http://curl.haxx.se/download.html and extract to c:\work\curl-src
 cd curl-src
 mkdir build
 cd build
-cmake -T v120_xp ..
+cmake -DZLIB_ROOT=C:/work/deps -T v120_xp ..
 cmake --build . --config release
 ```
-It probably won't find OpenSSL and ZLIB, resolve it in CMakeCache.txt
 If it fails because of the tests, just get rid of them in CMakeLists.txt
 
 # Portaudio
