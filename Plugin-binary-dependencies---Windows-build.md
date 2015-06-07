@@ -37,14 +37,24 @@ nmake -f ms\ntdll.mak install
 
 # cURL
 Get cUrl from http://curl.haxx.se/download.html and extract to c:\work\curl-src
+Set environment variable OPENSSL_ROOT_DIR with value C:\work\deps
 ```
 cd curl-src\winbuild
 ```
-Edit ```MakefileBuild.vc```, add ```/D_USING_V120_SDK71_``` to ```CC_NODEBUG```
+Edit ```MakefileBuild.vc```, add ```/D_USING_V120_SDK71_``` to every single variable that seems to need it
 ```
 nmake /f Makefile.vc mode=dll VC=12 WITH_SSL=dll WITH_ZLIB=dll
 ```
 The build products are now in ```builds```, the dependencies of course under c:\work\deps
+
+Maybe the build could be simpler with
+```
+cd curl-src
+mkdir build
+cd build
+cmake -T v120_xp ..
+cmake --build . --config release
+```
 
 # Portaudio
 Get Portaudio from http://www.portaudio.com/download.html and extract to c:\work\portaudio
