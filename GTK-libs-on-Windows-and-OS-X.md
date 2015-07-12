@@ -2,7 +2,7 @@
 
 * The official libs are available from http://win32builder.gnome.org/
 * We do not need all of them, the needed subset will be included in the dependency bundle (in buildwin/gtk)
-The headers are in our tree (https://github.com/nohal/OpenCPN/commit/9cf849d218cdf983b9eacd029090406dbc255469)
+* The headers are in our tree (https://github.com/nohal/OpenCPN/commit/9cf849d218cdf983b9eacd029090406dbc255469)
 * Local build is a total alchemy. Do not even try...
 
 # OS X
