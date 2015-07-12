@@ -12,7 +12,7 @@ The headers are in our tree (https://github.com/nohal/OpenCPN/commit/9cf849d218c
 * `sh gtk-osx-build-setup.sh`
 * `.local/bin/jhbuild bootstrap`
   * There should be no need to set the SDK versions /actually when I tried to set everything to 10.7, the builds started to get broken/ as 10.7 is the newest jhbuild deployment target available
-  * cmake failed, made it succeed by looking up the way it called ./bootstrap and then running it manually with added **--system-curl parameter** in another terminal, then repeated jhbuild build stage and everything completed fine
+  * cmake failed, made it succeed by looking up the way it called ./bootstrap and then running it manually with added **--system-curl** parameter in another terminal, then repeated jhbuild build stage and everything completed fine
 * `.local/bin/jhbuild build meta-gtk-osx-bootstrap`
 * `.local/bin/jhbuild build meta-gtk-osx-core`
 * `.local/bin/jhbuild build librsvg`
