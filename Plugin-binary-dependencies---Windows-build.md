@@ -23,11 +23,6 @@ Get OpenSSL from http://www.openssl.org/ and extract to c:\work\openssl-src
 cd openssl-src
 perl Configure VC-WIN32 no-asm --prefix=c:\work\deps
 ```
-Edit ```utils\mk1mf.pl```, adding
-```
-\s/\r$//; #remove carriage return too!
-```
-after ```chop;``` (line 343 in openssl 1.0.2a)
 Edit Makefile, add ```-D_USING_V120_SDK71_``` to ```CFLAG```
 ```
 ms\do_ms
