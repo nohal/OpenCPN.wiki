@@ -12,7 +12,7 @@ mkdir build
 cd build
 cmake -T v120_xp ..
 ```
-Edit ```install.cmake``` and replace all the occurences of ```C:/Program Files/zlib``` with ```c:/work/deps```
+Edit ```cmake_install.cmake``` and replace all the occurences of ```C:/Program Files/zlib``` with ```c:/work/deps```
 ```
 cmake --build . --config release --target install
 ```
