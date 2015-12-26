@@ -51,3 +51,13 @@ cd make
 cmake -T v120_xp ..
 cmake --build . --config release
 ```
+
+# expat
+Get expat from http://expat.sourceforge.net and extract to c:\work\expat-2.1.0
+```
+cd expat-2.1.0
+mkdir build
+cd build
+cmake -T v120_xp ..
+cmake --build . --config release
+```
