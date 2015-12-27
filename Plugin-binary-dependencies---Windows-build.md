@@ -37,7 +37,7 @@ Get cUrl from http://curl.haxx.se/download.html and extract to c:\work\curl-src
 cd curl-src
 mkdir build
 cd build
-cmake -DZLIB_ROOT=C:/work/deps -T v120_xp ..
+cmake -DOPENSSL_ROOT_DIR=c:/work/deps -DZLIB_ROOT=C:/work/deps -T v120_xp ..
 cmake --build . --config release
 ```
 If it fails because of the tests, just get rid of them in CMakeLists.txt
