@@ -61,3 +61,14 @@ cd build
 cmake -T v120_xp ..
 cmake --build . --config release
 ```
+
+# libwebsockets
+Get libwebsockets from http://libwebsockets.org
+Some parts of 1.7 don't build because of missing _snprintf, but we don't care as all we need is the library.
+```
+cd libwebsockets
+mkdir build
+cd build
+cmake -DOPENSSL_ROOT_DIR=c:/work/deps -Tv120_xp ..
+cmake --build . --config release
+```
