@@ -12,7 +12,7 @@
 ## Find out how off your dongle is
 
 * Connect the dongle to a USB port of your Mac
-* Start **GQRX** (Depending in your security settings you may need to `Ctrl`-click it and select Open from the context menu to be able to run it) and configure it to use your dongle
+* Start **GQRX** (Depending on your security settings you may need to `Ctrl`-click it and select **Open** from the context menu to be able to run it) and configure it to use your dongle:
   ![Dongle config](https://raw.githubusercontent.com/wiki/nohal/OpenCPN/rtl_sdr_mac/gqrx_dongle_cfg.png)
 * Tune to 161.975 MHz
 * Turn on Hardware AGC on the `Input controls` tab
