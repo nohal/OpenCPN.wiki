@@ -11,3 +11,7 @@ cd build-release
 make -j2
 sudo make install
 ```
+
+```
+cmake -DOCPN_USE_LIBCPP=ON ..
+```
