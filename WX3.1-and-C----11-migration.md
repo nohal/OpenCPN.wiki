@@ -13,5 +13,8 @@ sudo make install
 ```
 
 ```
+export MACOSX_DEPLOYMENT_TARGET=10.7
 cmake -DOCPN_USE_LIBCPP=ON ..
 ```
+
+To really support 10.7, libarchive and libcairo must be [built manually](https://opencpn.org/wiki/dokuwiki/doku.php?id=opencpn:developer_manual:developer_guide:compiling_mac_osx#packaging_for_107_compatibility_on_modern_macos), not taken from Homebrew
