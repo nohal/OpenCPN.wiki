@@ -12,6 +12,10 @@ make -j2
 sudo make install
 ```
 
+## Building OpenCPN
+
+### macOS
+
 ```
 export MACOSX_DEPLOYMENT_TARGET=10.7
 cmake -DOCPN_USE_LIBCPP=ON ..
