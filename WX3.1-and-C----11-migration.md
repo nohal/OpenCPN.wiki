@@ -1,10 +1,12 @@
 # Migration to wxWidgets 3.1.1 (or newer) and C++ 11 for O5
 
+- ALL the plugins will have to be rebuilt on platforms where we switch to wx3.1, but not many need major changes to be buildable (So far only weatherfax comes to mind as being problematic because of the obsolete `libaudiofile` version it contains)
+
 ## Linux
 
 - C++11 should not be a problem at all
-- There is no problem to switch to wx3.1 for snap (and flatpack)
-- There is a problem to switch to wx3.1 for normal packages. As big that we must retain wx3.0 compatibility
+- There is no problem to switch to wx3.1 for snap (and flatpack), which seems to be supported on current versions of all major distros.
+- There is a problem to switch to wx3.1 for normal packages on major distros. As big that we must retain wx3.0 compatibility
 
 ## Windows
 
