@@ -1,8 +1,30 @@
-# Migration to wxWidgets 3.1.1 and C++ 11
+# Migration to wxWidgets 3.1.1 (or newer) and C++ 11
 
-## Building wxWidgets
+## Linux
 
-### macOS
+- C++11 should not be a problem at all
+- There is no problem to switch to wx3.1 for snap (and flatpack)
+- There is a problem to switch to wx3.1 for normal packages. As big that we must retain wx3.0 compatibility
+
+## Windows
+
+### VS 2017
+- The toolchain changes to `v141_xp` (TBD: Confirm it really is this version with VS2017)
+- The `buildwin` dependency pack has to be completely rebuilt
+- Because we need to retain XP compatibility, we can't use prebuilt `wxwin`
+- wx3.1 compilation should be pretty much the same as with wx3.0, with only a toolchain switch and perhaps some more parameters (Or switch to the cmake based build if it is better suitable for us)
+
+## macOS
+
+### Building wxWidgets
+
+#### Local developer builds
+
+Against wxmac from Homebrew installed with `brew install wxmac --devel`
+
+#### Production builds
+
+Have to still retain the 10.7 compatibility and need
 
 ```
 mkdir build-release
@@ -11,14 +33,21 @@ cd build-release
 make -j2
 sudo make install
 ```
+(Or switch to the cmake based build)
 
-## Building OpenCPN
+### Building OpenCPN
 
-### macOS
+#### Local developer builds
+
+```
+cmake -DOCPN_USE_LIBCPP=ON ..
+```
+
+#### Production builds
 
 ```
 export MACOSX_DEPLOYMENT_TARGET=10.7
 cmake -DOCPN_USE_LIBCPP=ON ..
 ```
 
-To really support 10.7, libarchive and libcairo must be [built manually](https://opencpn.org/wiki/dokuwiki/doku.php?id=opencpn:developer_manual:developer_guide:compiling_mac_osx#packaging_for_107_compatibility_on_modern_macos), not taken from Homebrew
+To really support 10.7, `libarchive` and `cairo` must be [built manually](https://opencpn.org/wiki/dokuwiki/doku.php?id=opencpn:developer_manual:developer_guide:compiling_mac_osx#packaging_for_107_compatibility_on_modern_macos), not taken from Homebrew
