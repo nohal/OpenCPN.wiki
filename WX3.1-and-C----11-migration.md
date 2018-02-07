@@ -1,4 +1,4 @@
-# Migration to wxWidgets 3.1.1 (or newer) and C++ 11
+# Migration to wxWidgets 3.1.1 (or newer) and C++ 11 for O5
 
 ## Linux
 
@@ -15,6 +15,8 @@
 - wx3.1 compilation should be pretty much the same as with wx3.0, with only a toolchain switch and perhaps some more parameters (Or switch to the cmake based build if it is better suitable for us)
 
 ## macOS
+
+Apple pushes to move the least supported version to 10.9, but it seems 10.7 support is still not impossible.
 
 ### Building wxWidgets
 
