@@ -16,6 +16,21 @@
 - Because we need to retain XP compatibility, we can't use prebuilt `wxwin`
 - wx3.1 compilation should be pretty much the same as with wx3.0, with only a toolchain switch and perhaps some more parameters (Or switch to the cmake based build if it is better suitable for us)
 
+### wxWidgets
+
+```
+nmake /f makefile.vc BUILD=release SHARED=1 COMPILER_VERSION=141_xp CXXFLAGS=/D_USING_V110_SDK71_ CFLAGS=/D_USING_V110_SDK71_ LDFLAGS=/SUBSYSTEM:WINDOWS",5.01"
+nmake /f makefile.vc BUILD=debug SHARED=1 COMPILER_VERSION=141_xp CXXFLAGS=/D_USING_V110_SDK71_ CFLAGS=/D_USING_V110_SDK71_ LDFLAGS=/SUBSYSTEM:WINDOWS",5.01"
+```
+
+OpenCPN
+
+```
+cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_USING_V110_SDK71_ /MP /EHsc" -D CMAKE_C_FLAGS="/MP /D_USING_V110_SDK71_" CMAKE_EXE_LINKER_FLAGS=/SUBSYSTEM:WINDOWS",5.01" CMAKE_MODULE_LINKER_FLAGS=/SUBSYSTEM:WINDOWS",5.01" CMAKE_SHARED_MODULE_LINKER_FLAGS=/SUBSYSTEM:WINDOWS",5.01" ..
+```
+
+@transmitterdan reports `zlib` support is removed from wx3.1 and we will have to handle it on w32
+
 ## macOS
 
 Apple pushes to move the least supported version to 10.9, but it seems 10.7 support is still not impossible.
@@ -24,7 +39,7 @@ Apple pushes to move the least supported version to 10.9, but it seems 10.7 supp
 
 #### Local developer builds
 
-Against wxmac from Homebrew installed with `brew install wxmac --devel`
+Against wxmac from Homebrew installed with `brew install wxmac --HEAD` (`brew install wxmac --devel` once it is wx3.1.1)
 
 #### Production builds
 
