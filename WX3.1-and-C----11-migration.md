@@ -88,6 +88,9 @@ cmake -DZLIB_INCLUDE_DIR=C:/work/deps/include -DZLIB_LIBRARY=c:/work/deps/lib/zl
 - [ ] wx
 - [ ] VC redist libs
 
+- [ ] portaudio (some plugins)
+- [ ] libwebsockets (SignalK)
+
 ## macOS
 
 Apple pushes to move the least supported version to 10.9, but it seems 10.7 support is still not impossible.
