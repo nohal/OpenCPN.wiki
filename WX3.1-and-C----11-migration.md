@@ -24,13 +24,30 @@ nmake /f makefile.vc BUILD=release SHARED=1 COMPILER_VERSION=141_xp CXXFLAGS=/D_
 nmake /f makefile.vc BUILD=debug SHARED=1 COMPILER_VERSION=141_xp CXXFLAGS=/D_USING_V110_SDK71_ CFLAGS=/D_USING_V110_SDK71_ LDFLAGS=/SUBSYSTEM:WINDOWS",5.01"
 ```
 
-OpenCPN
+### OpenCPN
 
 ```
 cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_USING_V110_SDK71_ /MP /EHsc" -D CMAKE_C_FLAGS="/MP /D_USING_V110_SDK71_" CMAKE_EXE_LINKER_FLAGS=/SUBSYSTEM:WINDOWS",5.01" CMAKE_MODULE_LINKER_FLAGS=/SUBSYSTEM:WINDOWS",5.01" CMAKE_SHARED_MODULE_LINKER_FLAGS=/SUBSYSTEM:WINDOWS",5.01" ..
 ```
 
 @transmitterdan reports `zlib` support is removed from wx3.1 and we will have to handle it on w32
+
+#### Buildwin rebuild
+
+- [ ] zlib
+- [ ] libarchive
+- [ ] cURL
+- [ ] liblzma
+- [ ] ocpn_gltest1.exe
+- [ ] expat
+- [ ] crashrpt
+- [ ] cairo
+  - [ ] fontconfig
+  - [ ] iconv
+  - [ ] libpng
+  - [ ] libxml2
+  - [ ] pixman
+  - [ ] cairo
 
 ## macOS
 
