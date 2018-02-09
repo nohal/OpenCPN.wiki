@@ -12,29 +12,32 @@
 ## Windows
 
 ### VS 2017
-- The toolchain changes to `v141_xp` (TBD: Confirm it really is this version with VS2017)
+- The toolchain changes to `v141_xp`
 - The `buildwin` dependency pack has to be completely rebuilt
 - Because we need to retain XP compatibility, we can't use prebuilt `wxwin`
-- wx3.1 compilation should be pretty much the same as with wx3.0, with only a toolchain switch and perhaps some more parameters (Or switch to the cmake based build if it is better suitable for us)
+- The XP compatible SDK must be selected for installation with VS2017
 
 ### wxWidgets
 
 ```
-nmake /f makefile.vc BUILD=release SHARED=1 COMPILER_VERSION=141_xp CXXFLAGS=/D_USING_V110_SDK71_ CFLAGS=/D_USING_V110_SDK71_ LDFLAGS=/SUBSYSTEM:WINDOWS",5.01"
-nmake /f makefile.vc BUILD=debug SHARED=1 COMPILER_VERSION=141_xp CXXFLAGS=/D_USING_V110_SDK71_ CFLAGS=/D_USING_V110_SDK71_ LDFLAGS=/SUBSYSTEM:WINDOWS",5.01"
+mkdir build-release
+cd build-release
+cmake -G "Visual Studio 15 2017" -Tv141_xp ..
+cmake --build . --config release
+cmake --build . --config debug
 ```
 
 ### OpenCPN
 
 ```
-cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_USING_V110_SDK71_ /MP /EHsc" -D CMAKE_C_FLAGS="/MP /D_USING_V110_SDK71_" CMAKE_EXE_LINKER_FLAGS=/SUBSYSTEM:WINDOWS",5.01" CMAKE_MODULE_LINKER_FLAGS=/SUBSYSTEM:WINDOWS",5.01" CMAKE_SHARED_MODULE_LINKER_FLAGS=/SUBSYSTEM:WINDOWS",5.01" ..
+cmake -G "Visual Studio 15 2017" -Tv141_xp ..
+cmake --build . --config release
+cmake --build . --config debug
 ```
-
-@transmitterdan reports `zlib` support is removed from wx3.1 and we will have to handle it on w32
 
 #### Buildwin rebuild
 
-- [x] zlib (1.2.11)
+- [ ] zlib (1.2.11)
   Get from http://www.zlib.net
   ```
   mkdir build
@@ -44,7 +47,7 @@ cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_US
   ```
   Get the headers, zlib.lib and zlib.dll, replace the thing in buildwin, fix CMakeLists.txt in grib_pi
   TODO: remove the headers from O tree and adjust CMakeLists.txt
-- [x] openssl (1.1.0g) TODO: Needed for something? We build cURL with WinSSL now
+- [ ] openssl (1.1.0g) TODO: Needed for something? We build cURL with WinSSL now
   Needs [perl](https://www.activestate.com/activeperl/downloads)
   ```
   perl Configure VC-WIN32 no-asm --prefix=c:\work\deps
@@ -55,6 +58,15 @@ cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_US
   nmake install
   ```
   Installation ends with an error, but `c:\work\deps` is already populated with the development stuff we need
+- [x] cairo (Using modified https://github.com/wingtk/gvsbuild - It is a real adventure...)
+  - [x] fontconfig
+  - [x] iconv
+  - [x] libpng
+  - [x] libxml2
+  - [x] pixman
+  - [x] cairo
+  - [x] openssl
+  - [x] zlib
 - [x] cURL (7.58.0)
   TODO: We need openssl for libwebsockets, switch SSL lib back to it?
   Get from http://curl.haxx.se/download.html
@@ -77,13 +89,6 @@ cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_US
   cmake --build . --config release
   ```
 - [x] expat
-- [x] cairo
-  - [x] fontconfig
-  - [x] iconv
-  - [x] libpng
-  - [x] libxml2
-  - [x] pixman
-  - [x] cairo
 - [ ] crashrpt
 - [ ] ocpn_gltest1.exe
 - [x] wx
