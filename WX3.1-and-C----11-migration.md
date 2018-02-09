@@ -36,7 +36,7 @@ cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_US
 
 - [ ] VC redist libs
 - [ ] wx
-- [ ] zlib
+- [x] zlib
 Get from http://www.zlib.net
 ```
 mkdir build
@@ -45,9 +45,27 @@ cmake -Tv141_xp ..
 cmake --build . --config release
 ```
 Get the headers, zlib.lib and zlib.dll, replace the thing in buildwin, fix CMakeLists.txt in grib_pi
-- [ ] ???bzip2???
+TODO: remove the headers from O tree and adjust CMakeLists.txt
 - [ ] libarchive
+- [x] openssl
+Needs [perl](https://www.activestate.com/activeperl/downloads)
+```
+perl Configure VC-WIN32 no-asm --prefix=c:\work\deps
+```
+Edit `makefile`, add -D_USING_V141_SDK71_ to CFLAG
+```
+nmake
+nmake install
+```
 - [ ] cURL
+Get from http://curl.haxx.se/download.html
+```
+mkdir build
+cd build
+cmake -DOPENSSL_ROOT_DIR=c:/work/deps -DZLIB_ROOT=C:/work/deps -T v141_xp ..
+cmake --build . --config release
+```
+Get the headers, .lib and .dll
 - [ ] liblzma
 - [ ] ocpn_gltest1.exe
 - [ ] expat
