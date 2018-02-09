@@ -92,9 +92,9 @@ cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_US
 - [ ] portaudio (some plugins)
 - [ ] libwebsockets (SignalK)
   ```
-  mkdir build-release
-  cd build-release
-  cmake -DZLIB_INCLUDE_DIR=C:/work/deps/include -DZLIB_LIBRARY=c:/work/deps/lib/zlib.lib -DLIBLZMA_INCLUDE_DIR=C:\work\xz-5.2.3\src\liblzma\api -DLIBLZMA_LIBRARY=C:\work\xz-5.2.3\windows\Release\Win32\liblzma_dll\liblzma.lib -Tv141_xp ..
+  mkdir build
+  cd build
+  cmake -Tv141_xp -DOPENSSL_ROOT_DIR=c:\work\deps -DZLIB_ROOT_DIR=c:\work\deps -DLWS_ZLIB_INCLUDE_DIRS=c:\work\deps\include -DLWS_ZLIB_LIBRARIES=c:\work\deps\lib\zlib.lib ..
   cmake --build . --config release
   ```
 
