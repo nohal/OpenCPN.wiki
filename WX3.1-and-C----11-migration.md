@@ -37,6 +37,14 @@ cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_US
 - [ ] VC redist libs
 - [ ] wx
 - [ ] zlib
+Get from http://www.zlib.net
+```
+mkdir build
+cd build
+cmake -Tv141_xp ..
+cmake --build . --config release
+```
+Get the headers, zlib.lib and zlib.dll, replace the thing in buildwin, fix CMakeLists.txt in grib_pi
 - [ ] ???bzip2???
 - [ ] libarchive
 - [ ] cURL
