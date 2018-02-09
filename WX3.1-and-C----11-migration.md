@@ -35,34 +35,34 @@ cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_US
 #### Buildwin rebuild
 
 - [x] zlib (1.2.11)
-Get from http://www.zlib.net
-```
-mkdir build
-cd build
-cmake -Tv141_xp ..
-cmake --build . --config release
-```
-Get the headers, zlib.lib and zlib.dll, replace the thing in buildwin, fix CMakeLists.txt in grib_pi
-TODO: remove the headers from O tree and adjust CMakeLists.txt
+  Get from http://www.zlib.net
+  ```
+  mkdir build
+  cd build
+  cmake -Tv141_xp ..
+  cmake --build . --config release
+  ```
+  Get the headers, zlib.lib and zlib.dll, replace the thing in buildwin, fix CMakeLists.txt in grib_pi
+  TODO: remove the headers from O tree and adjust CMakeLists.txt
 - [x] openssl (1.1.0g)
-Needs [perl](https://www.activestate.com/activeperl/downloads)
-```
-perl Configure VC-WIN32 no-asm --prefix=c:\work\deps
-```
-Edit `makefile`, add -D_USING_V141_SDK71_ to CFLAG
-```
-nmake
-nmake install
-```
+  Needs [perl](https://www.activestate.com/activeperl/downloads)
+  ```
+  perl Configure VC-WIN32 no-asm --prefix=c:\work\deps
+  ```
+  Edit `makefile`, add -D_USING_V141_SDK71_ to CFLAG
+  ```
+  nmake
+  nmake install
+  ```
 - [ ] cURL (7.58.0)
-Get from http://curl.haxx.se/download.html
-```
-mkdir build
-cd build
-cmake -DOPENSSL_ROOT_DIR=c:/work/deps -DZLIB_ROOT=C:/work/deps -T v141_xp ..
-cmake --build . --config release
-```
-Get the headers, .lib and .dll
+  Get from http://curl.haxx.se/download.html
+  ```
+  mkdir build
+  cd build
+  cmake -DOPENSSL_ROOT_DIR=c:/work/deps -DZLIB_ROOT=C:/work/deps -T v141_xp ..
+  cmake --build . --config release
+  ```
+  Get the headers, .lib and .dll
 - [ ] liblzma
 - [ ] libarchive
 - [ ] expat
