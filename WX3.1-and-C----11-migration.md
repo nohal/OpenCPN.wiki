@@ -90,7 +90,7 @@ cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_US
 - [ ] VC redist libs
 
 - [ ] portaudio (some plugins)
-- [ ] libwebsockets (SignalK)
+- [x] libwebsockets (SignalK)
   ```
   mkdir build
   cd build
