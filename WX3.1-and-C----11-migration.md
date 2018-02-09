@@ -56,6 +56,7 @@ cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_US
   ```
   Installation ends with an error, but `c:\work\deps` is already populated with the development stuff we need
 - [x] cURL (7.58.0)
+  TODO: We need openssl for libwebsockets, switch SSL lib back to it?
   Get from http://curl.haxx.se/download.html
   ```
   mkdir build
