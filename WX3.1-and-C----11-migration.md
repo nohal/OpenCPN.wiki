@@ -76,20 +76,20 @@ cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_US
   cmake -DZLIB_INCLUDE_DIR=C:/work/deps/include -DZLIB_LIBRARY=c:/work/deps/lib/zlib.lib -DLIBLZMA_INCLUDE_DIR=C:\work\xz-5.2.3\src\liblzma\api -DLIBLZMA_LIBRARY=C:\work\xz-5.2.3\windows\Release\Win32\liblzma_dll\liblzma.lib -Tv141_xp ..
   cmake --build . --config release
   ```
-- [ ] expat
-- [ ] cairo
-  - [ ] fontconfig
-  - [ ] iconv
-  - [ ] libpng
-  - [ ] libxml2
-  - [ ] pixman
-  - [ ] cairo
+- [x] expat
+- [x] cairo
+  - [x] fontconfig
+  - [x] iconv
+  - [x] libpng
+  - [x] libxml2
+  - [x] pixman
+  - [x] cairo
 - [ ] crashrpt
 - [ ] ocpn_gltest1.exe
-- [ ] wx
-- [ ] VC redist libs
+- [x] wx
+- [x] VC redist libs
 
-- [ ] portaudio (some plugins)
+- [x] portaudio (some plugins)
 - [x] libwebsockets (SignalK)
   ```
   mkdir build
