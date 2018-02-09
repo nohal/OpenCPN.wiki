@@ -73,7 +73,7 @@ cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_US
   ```
   mkdir build-release
   cd build-release
-cmake -DZLIB_INCLUDE_DIR=C:/work/deps/include -DZLIB_LIBRARY=c:/work/deps/lib/zlib.lib -DLIBLZMA_INCLUDE_DIR=C:\work\xz-5.2.3\src\liblzma\api -DLIBLZMA_LIBRARY=C:\work\xz-5.2.3\windows\Release\Win32\liblzma_dll\liblzma.lib -Tv141_xp ..
+  cmake -DZLIB_INCLUDE_DIR=C:/work/deps/include -DZLIB_LIBRARY=c:/work/deps/lib/zlib.lib -DLIBLZMA_INCLUDE_DIR=C:\work\xz-5.2.3\src\liblzma\api -DLIBLZMA_LIBRARY=C:\work\xz-5.2.3\windows\Release\Win32\liblzma_dll\liblzma.lib -Tv141_xp ..
   cmake --build . --config release
   ```
 - [ ] expat
@@ -91,6 +91,12 @@ cmake -DZLIB_INCLUDE_DIR=C:/work/deps/include -DZLIB_LIBRARY=c:/work/deps/lib/zl
 
 - [ ] portaudio (some plugins)
 - [ ] libwebsockets (SignalK)
+  ```
+  mkdir build-release
+  cd build-release
+  cmake -DZLIB_INCLUDE_DIR=C:/work/deps/include -DZLIB_LIBRARY=c:/work/deps/lib/zlib.lib -DLIBLZMA_INCLUDE_DIR=C:\work\xz-5.2.3\src\liblzma\api -DLIBLZMA_LIBRARY=C:\work\xz-5.2.3\windows\Release\Win32\liblzma_dll\liblzma.lib -Tv141_xp ..
+  cmake --build . --config release
+  ```
 
 ## macOS
 
