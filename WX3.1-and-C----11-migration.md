@@ -39,12 +39,12 @@ cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_US
   ```
   mkdir build
   cd build
-  cmake -Tv141_xp ..
-  cmake --build . --config release
+  cmake -DCMAKE_INSTALL_PREFIX=c:/work/deps -Tv141_xp ..
+  cmake --build . --config release --target install
   ```
   Get the headers, zlib.lib and zlib.dll, replace the thing in buildwin, fix CMakeLists.txt in grib_pi
   TODO: remove the headers from O tree and adjust CMakeLists.txt
-- [x] openssl (1.1.0g)
+- [x] openssl (1.1.0g) TODO: Needed for something? We build cURL with WinSSL now
   Needs [perl](https://www.activestate.com/activeperl/downloads)
   ```
   perl Configure VC-WIN32 no-asm --prefix=c:\work\deps
@@ -54,12 +54,14 @@ cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_US
   nmake
   nmake install
   ```
-- [ ] cURL (7.58.0)
+  Installation ends with an error, but `c:\work\deps` is already populated with the development stuff we need
+- [x] cURL (7.58.0)
   Get from http://curl.haxx.se/download.html
   ```
   mkdir build
   cd build
-  cmake -DOPENSSL_ROOT_DIR=c:/work/deps -DZLIB_ROOT=C:/work/deps -T v141_xp ..
+  //cmake -DOPENSSL_ROOT_DIR=c:/work/deps -DZLIB_ROOT=C:/work/zlib-1.2.11 -T v141_xp ..
+  cmake -DCMAKE_USE_WINSSL=ON -DZLIB_ROOT=C:/work/deps -T v141_xp ..
   cmake --build . --config release
   ```
   Get the headers, .lib and .dll
