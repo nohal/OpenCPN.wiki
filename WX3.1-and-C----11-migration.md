@@ -34,9 +34,7 @@ cmake -Wno-dev -G "Visual Studio 15 2017" -T "v141_xp" -D CMAKE_CXX_FLAGS="/D_US
 
 #### Buildwin rebuild
 
-- [ ] VC redist libs
-- [ ] wx
-- [x] zlib
+- [x] zlib (1.2.11)
 Get from http://www.zlib.net
 ```
 mkdir build
@@ -46,8 +44,7 @@ cmake --build . --config release
 ```
 Get the headers, zlib.lib and zlib.dll, replace the thing in buildwin, fix CMakeLists.txt in grib_pi
 TODO: remove the headers from O tree and adjust CMakeLists.txt
-- [ ] libarchive
-- [x] openssl
+- [x] openssl (1.1.0g)
 Needs [perl](https://www.activestate.com/activeperl/downloads)
 ```
 perl Configure VC-WIN32 no-asm --prefix=c:\work\deps
@@ -57,7 +54,7 @@ Edit `makefile`, add -D_USING_V141_SDK71_ to CFLAG
 nmake
 nmake install
 ```
-- [ ] cURL
+- [ ] cURL (7.58.0)
 Get from http://curl.haxx.se/download.html
 ```
 mkdir build
@@ -67,9 +64,8 @@ cmake --build . --config release
 ```
 Get the headers, .lib and .dll
 - [ ] liblzma
-- [ ] ocpn_gltest1.exe
+- [ ] libarchive
 - [ ] expat
-- [ ] crashrpt
 - [ ] cairo
   - [ ] fontconfig
   - [ ] iconv
@@ -77,6 +73,10 @@ Get the headers, .lib and .dll
   - [ ] libxml2
   - [ ] pixman
   - [ ] cairo
+- [ ] crashrpt
+- [ ] ocpn_gltest1.exe
+- [ ] wx
+- [ ] VC redist libs
 
 ## macOS
 
