@@ -81,7 +81,7 @@ cmake --build . --config debug
   mkdir build
   cd build
   //cmake -DOPENSSL_ROOT_DIR=c:/work/deps -DZLIB_ROOT=C:/work/zlib-1.2.11 -T v141_xp ..
-  cmake -DCMAKE_USE_WINSSL=ON -DZLIB_ROOT=C:/work/deps -T v141_xp ..
+  cmake -DCMAKE_USE_WINSSL=ON -DZLIB_ROOT=C:/work/deps -DENABLE_INET_PTON=OFF -T v141_xp ..
   cmake --build . --config release
   ```
   Get the headers, .lib and .dll
