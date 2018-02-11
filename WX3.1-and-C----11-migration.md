@@ -93,8 +93,13 @@ cmake --build . --config debug
   mkdir build-release
   cd build-release
   cmake -DWINDOWS_VERSION=WINXP -DZLIB_INCLUDE_DIR=C:/work/deps/include -DZLIB_LIBRARY=c:/work/deps/lib/zlib.lib -DLIBLZMA_INCLUDE_DIR=C:\work\xz-5.2.3\src\liblzma\api -DLIBLZMA_LIBRARY=C:\work\xz-5.2.3\windows\Release\Win32\liblzma_dll\liblzma.lib -Tv141_xp ..
+  ```
+Edit `CMakeCache.txt` and set `ARCHIVE_CRYPTO_SHA[256,384,512]_WIN` to `FALSE` to build.
+  ```
+  cmake ..
   cmake --build . --config release
   ```
+
 - [x] expat
 - [ ] crashrpt
 - [ ] ocpn_gltest1.exe
