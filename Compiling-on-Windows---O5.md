@@ -5,7 +5,7 @@
 ### Visual Studio 2017
 
 - Get Visual Studio Community 2017 https://www.visualstudio.com/downloads/
-- Install. During the installation, select "Desktop development with C++" workload and make sure to include "Windows XP support for C++" component. 
+- Install. During the installation, select **Desktop development with C++** workload and make sure to include **Windows XP support for C++** component. 
 
 ### Git
 
