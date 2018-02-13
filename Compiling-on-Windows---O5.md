@@ -53,10 +53,11 @@
 ### Get prebuilt Windows dependencies
 
 - Get https://sourceforge.net/projects/opencpnplugins/files/opencpn_packaging_data/OpenCPN_buildwin-4.99.7z/download
-- Extract into **<Your OpenCPN source tree>/buildwin**
+- Extract into **&lt;Your OpenCPN source tree&gt;/buildwin**
 
 ### Buidling OpenCPN
 
+- `cd <Your OpenCPN source tree>`
 - `mkdir build`
 - `cd build`
 - Generate the solution files: `cmake -G 'Visual Studio 15 2017' -Tv141_xp ..`
