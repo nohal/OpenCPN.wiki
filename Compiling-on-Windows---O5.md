@@ -27,7 +27,7 @@
 - Get from http://nsis.sourceforge.net
 - Install.
 
-### wxWidgets
+### wxWidgets development libraries
 
 #### Prebuilt 
 
@@ -44,18 +44,18 @@
 - Build debug version: `nmake /f makefile.vc BUILD=debug SHARED=1 CXXFLAGS=/D_USING_V110_SDK71_ CFLAGS=/D_USING_V110_SDK71_ LDFLAGS=/SUBSYSTEM:WINDOWS",5.01"`
 - (Optional, but recommended) Create/change the **wxWIDGETS_ROOT_DIR** environment variable with a value of the top level directory of your wxWidgets source tree.
 
-### OpenCPN
+## Getting and building OpenCPN source
 
-#### Get the source code
+### Get the source code
 
 - `git clone https://github/com/OpenCPN/OpenCPN`
 
-#### Prebuilt dependencies
+### Prebuilt Windows dependencies
 
 - Get https://sourceforge.net/projects/opencpnplugins/files/opencpn_packaging_data/OpenCPN_buildwin-4.99.7z/download
 - Extract into **<Your OpenCPN source tree>/buildwin**
 
-#### Buidling OpenCPN
+### Buidling OpenCPN
 
 - `mkdir build`
 - `cd build`
