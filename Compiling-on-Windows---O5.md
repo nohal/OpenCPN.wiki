@@ -4,14 +4,13 @@
 
 ### Visual Studio 2017
 
-Get Visual Studio Community 2017 https://www.visualstudio.com/downloads/
-
-Install. During the installation, select "Desktop development with C++" workload and make sure to include "Windows XP support for C++" component. 
+- Get Visual Studio Community 2017 https://www.visualstudio.com/downloads/
+- Install. During the installation, select "Desktop development with C++" workload and make sure to include "Windows XP support for C++" component. 
 
 ### Git
 
 - Get Git for Windows from https://gitforwindows.org
-Install. We strongly suggest letting the installer register git in your PATH and selecting **Checkout as-is, Commit Unix LF** option as the **CR/LF behavior**.
+- Install. We strongly suggest letting the installer register git in your PATH and selecting **Checkout as-is, Commit Unix LF** option as the **CR/LF behavior**.
 
 ### CMake
 
