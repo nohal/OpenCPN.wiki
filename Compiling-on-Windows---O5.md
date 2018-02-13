@@ -35,17 +35,34 @@ Install. We strongly suggest letting the installer register git in your PATH and
 - Fast way to get started but not suitable for serious development as only release configuration libraries are included.
 - Get the prebuilt wxWidgets dependencies used by OpenCPN's CI builds from https://sourceforge.net/projects/opencpnplugins/files/opencpn_packaging_data/wxWidgets-3.1.1.7z/download
 - Extract to somewhere on your disk.
-- Create **wxWIDGETS_ROOT_DIR** environment variable with a value of the path to which the archive above was just extracted.
+- Create the **wxWIDGETS_ROOT_DIR** environment variable with a value of the path to which the archive above was just extracted.
 
 #### Building from source
 
-Download the current source code release from https://github.com/wxWidgets/wxWidgets/releases (Read the instructions there, the Github source code zipball is not what you want)
+- Download the current source code release from https://github.com/wxWidgets/wxWidgets/releases (Read the instructions there, the Github source code zipball is not what you want) or clone the git repository (do not forget `git submodule init` and `git submodule update` to get the external dependencies)
+- Switch to the `build\msw` subdirectory
+- Build release version: `nmake /f makefile.vc BUILD=release SHARED=1 CXXFLAGS=/D_USING_V110_SDK71_ CFLAGS=/D_USING_V110_SDK71_ LDFLAGS=/SUBSYSTEM:WINDOWS",5.01"`
+- Build debug version: `nmake /f makefile.vc BUILD=debug SHARED=1 CXXFLAGS=/D_USING_V110_SDK71_ CFLAGS=/D_USING_V110_SDK71_ LDFLAGS=/SUBSYSTEM:WINDOWS",5.01"`
+- Create/change the **wxWIDGETS_ROOT_DIR** environment variable with a value of the top level directory of your wxWidgets source tree.
 
+### OpenCPN
 
-### OpenCPN source code
+#### Get the source code
 
-### Prebuilt dependencies
+- `git clone https://github/com/OpenCPN/OpenCPN`
 
-Get https://sourceforge.net/projects/opencpnplugins/files/opencpn_packaging_data/OpenCPN_buildwin-4.99.7z/download
+#### Prebuilt dependencies
 
-Extract into **<Your OpenCPN source tree>/buildwin**
+- Get https://sourceforge.net/projects/opencpnplugins/files/opencpn_packaging_data/OpenCPN_buildwin-4.99.7z/download
+- Extract into **<Your OpenCPN source tree>/buildwin**
+
+#### Buidling OpenCPN
+
+- `mkdir build`
+- `cd build`
+- Generate the solution files: `cmake -G 'Visual Studio 15 2017' -Tv141_xp ..`
+- Do your stuff
+  - Open the generated `OpenCPN.sln` solution in Visual Studio or
+  - Build debug version from the command line: `cmake --build .` or
+  - Build release version from the command line `cmake --build . --config release` or
+  - Build setup package from the command line `cmake --build . --config release --target package`
