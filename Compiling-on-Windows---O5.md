@@ -34,7 +34,7 @@
 - Fast way to get started but not suitable for serious development as only release configuration libraries are included.
 - Get the prebuilt wxWidgets dependencies used by OpenCPN's CI builds from https://sourceforge.net/projects/opencpnplugins/files/opencpn_packaging_data/wxWidgets-3.1.1.7z/download
 - Extract to somewhere on your disk.
-- Create the **wxWIDGETS_ROOT_DIR** environment variable with a value of the path to which the archive above was just extracted.
+- (Optional, but recommended) Create the **wxWIDGETS_ROOT_DIR** environment variable with a value of the path to which the archive above was just extracted.
 
 #### Building from source
 
@@ -42,7 +42,7 @@
 - Switch to the `build\msw` subdirectory
 - Build release version: `nmake /f makefile.vc BUILD=release SHARED=1 CXXFLAGS=/D_USING_V110_SDK71_ CFLAGS=/D_USING_V110_SDK71_ LDFLAGS=/SUBSYSTEM:WINDOWS",5.01"`
 - Build debug version: `nmake /f makefile.vc BUILD=debug SHARED=1 CXXFLAGS=/D_USING_V110_SDK71_ CFLAGS=/D_USING_V110_SDK71_ LDFLAGS=/SUBSYSTEM:WINDOWS",5.01"`
-- Create/change the **wxWIDGETS_ROOT_DIR** environment variable with a value of the top level directory of your wxWidgets source tree.
+- (Optional, but recommended) Create/change the **wxWIDGETS_ROOT_DIR** environment variable with a value of the top level directory of your wxWidgets source tree.
 
 ### OpenCPN
 
