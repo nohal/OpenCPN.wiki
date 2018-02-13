@@ -32,11 +32,10 @@ Install. We strongly suggest letting the installer register git in your PATH and
 
 #### Prebuilt 
 
-- Fast way to get started but not suitable for seriou
+- Fast way to get started but not suitable for serious development as only release configuration libraries are included.
 - Get the prebuilt wxWidgets dependencies used by OpenCPN's CI builds from https://sourceforge.net/projects/opencpnplugins/files/opencpn_packaging_data/wxWidgets-3.1.1.7z/download
 - Extract to somewhere on your disk.
 - Create **wxWIDGETS_ROOT_DIR** environment variable with a value of the path to which the archive above was just extracted.
-  - Note that only Release libraries are included in the archive, you will not be able to produce a Debug build of OpenCPN
 
 #### Building from source
 
