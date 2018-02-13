@@ -50,7 +50,7 @@
 
 - `git clone https://github/com/OpenCPN/OpenCPN`
 
-### Prebuilt Windows dependencies
+### Get prebuilt Windows dependencies
 
 - Get https://sourceforge.net/projects/opencpnplugins/files/opencpn_packaging_data/OpenCPN_buildwin-4.99.7z/download
 - Extract into **<Your OpenCPN source tree>/buildwin**
