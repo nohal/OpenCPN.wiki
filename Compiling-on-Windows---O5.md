@@ -60,7 +60,7 @@
 - `cd <Your OpenCPN source tree>`
 - `mkdir build`
 - `cd build`
-- Generate the solution files: `cmake -G 'Visual Studio 15 2017' -Tv141_xp ..`
+- Generate the solution files: `cmake -G "Visual Studio 15 2017" -T v141_xp ..`
 - Do your stuff
   - Open the generated `OpenCPN.sln` solution in Visual Studio or
   - Build debug version from the command line: `cmake --build .` or
