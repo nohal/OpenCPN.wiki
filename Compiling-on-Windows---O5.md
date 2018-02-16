@@ -38,6 +38,7 @@
 
 #### Building from source
 
+- All the command to be used have to be executed from **x86 Native Tools Command Prompt for VS 2017** command prompt
 - Download the current source code release from https://github.com/wxWidgets/wxWidgets/releases (Read the instructions there, the Github source code zipball is not what you want) or clone the git repository (do not forget `git submodule init` and `git submodule update` to get the external dependencies)
 - Switch to the `build\msw` subdirectory
 - Build release version: `nmake /f makefile.vc BUILD=release SHARED=1 CXXFLAGS=/D_USING_V110_SDK71_ CFLAGS=/D_USING_V110_SDK71_ LDFLAGS=/SUBSYSTEM:WINDOWS",5.01"`
@@ -57,6 +58,7 @@
 
 ### Buidling OpenCPN
 
+- All the command to be used have to be executed from **x86 Native Tools Command Prompt for VS 2017** command prompt
 - `cd <Your OpenCPN source tree>`
 - `mkdir build`
 - `cd build`
