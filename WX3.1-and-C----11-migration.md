@@ -1,10 +1,3 @@
-# NOTE FOR RICK GLEASON:
-
-# REMOVE THE LINKS TO THIS AND SIMILAR PAGES FROM THE DOCUMENTATION, PLEASE!!!!!!!!
-
-
-
-
 # Migration to wxWidgets 3.1.1 (or newer) and C++ 11 for O5
 
 - ALL the plugins will have to be rebuilt on platforms where we switch to wx3.1, but not many need major changes to be buildable ~~(So far only weatherfax comes to mind as being problematic because of the obsolete `libaudiofile` version it contains)~~
