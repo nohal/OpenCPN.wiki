@@ -49,7 +49,7 @@
 
 ### Get the source code
 
-- `git clone https://github/com/OpenCPN/OpenCPN`
+- `git clone https://github.com/OpenCPN/OpenCPN`
 
 ### Get prebuilt Windows dependencies
 
