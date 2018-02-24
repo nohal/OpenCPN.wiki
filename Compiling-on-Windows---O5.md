@@ -56,7 +56,7 @@
 - Get [OpenCPN_buildwin-4.99.7z](https://sourceforge.net/projects/opencpnplugins/files/opencpn_packaging_data/OpenCPN_buildwin-4.99.7z/download)
 - Extract into **&lt;Your OpenCPN source tree&gt;/buildwin**
 
-### Buidling OpenCPN
+### Building OpenCPN
 
 - All the command to be used have to be executed from **x86 Native Tools Command Prompt for VS 2017** command prompt
 - `cd <Your OpenCPN source tree>`
