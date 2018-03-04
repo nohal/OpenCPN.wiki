@@ -32,7 +32,7 @@
 #### Prebuilt 
 
 - Fast way to get started but not suitable for serious development as only release configuration libraries are included.
-- Get the prebuilt wxWidgets dependencies used by OpenCPN's CI builds from [wxWidgets-3.1.1.7z](http://opencpn.navnux.org/build_deps/wxWidgets-3.1.1.7z) or from [SF mirror](https://sourceforge.net/projects/opencpnplugins/files/opencpn_packaging_data/wxWidgets-3.1.1.7z/download)
+- Get the prebuilt wxWidgets dependencies used by OpenCPN's CI builds from [wxWidgets-3.1.1.7z](http://opencpn.navnux.org/build_deps/wxWidgets-3.1.1.7z) or from the [SF mirror](https://sourceforge.net/projects/opencpnplugins/files/opencpn_packaging_data/wxWidgets-3.1.1.7z/download)
 - Extract to somewhere on your disk.
 - (Optional, but recommended) Create the **wxWIDGETS_ROOT_DIR** environment variable with a value of the path to which the archive above was just extracted.
 
@@ -53,7 +53,7 @@
 
 ### Get prebuilt Windows dependencies
 
-- Get [OpenCPN_buildwin-4.99.7z](http://opencpn.navnux.org/build_deps/OpenCPN_buildwin-4.99.7z) or [SF mirror](https://sourceforge.net/projects/opencpnplugins/files/opencpn_packaging_data/OpenCPN_buildwin-4.99.7z/download)
+- Get the dependencies bundle from [OpenCPN_buildwin-4.99.7z](http://opencpn.navnux.org/build_deps/OpenCPN_buildwin-4.99.7z) or from the [SF mirror](https://sourceforge.net/projects/opencpnplugins/files/opencpn_packaging_data/OpenCPN_buildwin-4.99.7z/download)
 - Extract into **&lt;Your OpenCPN source tree&gt;/buildwin**
 
 ### Building OpenCPN
