@@ -35,7 +35,7 @@
 * Install RTL-AIS using `brew install nohal/navutils/rtl-ais`
 * Cross your fingers and try to capture some targets using RTL-AIS: `rtl_ais -p <YOUR_PPM> -n`, replacing `<YOUR_PPM>` with the value you calculated for your very dongle in the previous step.  
   You should see something similar to:
-  ```
+```
 Edge tuning disabled.
 DC filter enabled.
 RTL AGC disabled.
